@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PatchPilot - agentic code repair</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>PatchPilot</h1>
+    <p>An LLM agent repairs buggy JavaScript by running tests in a browser sandbox, step by step.</p>
+  </header>
+  <main>
+    <section class="panel" aria-label="Task">
+      <label>Example
+        <select id="example"></select>
+      </label>
+      <div class="row">
+        <label class="grow">Function name <input id="fn" spellcheck="false"></label>
+        <label>Step budget (1-10) <input id="budget" type="number" min="1" max="10" value="6"></label>
+      </div>
+      <label>Buggy code <textarea id="code" rows="12" spellcheck="false"></textarea></label>
+      <label>Tests JSON <span class="hint">[{ name, args[], expected }]</span>
+        <textarea id="tests" rows="10" spellcheck="false"></textarea>
+      </label>
+      <div class="row">
+        <button id="run" class="primary">Run agent</button>
+        <button id="stop">Stop</button>
+        <button id="download" disabled>Download trajectory JSON</button>
+      </div>
+    </section>
+    <section class="panel" aria-label="Trajectory">
+      <div id="banner" class="banner info">Pick an example and press Run agent.</div>
+      <h2>Trajectory</h2>
+      <div id="timeline"></div>
+      <h2>Diff (original vs best patch)</h2>
+      <div id="diff" class="diff"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
